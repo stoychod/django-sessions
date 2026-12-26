@@ -18,7 +18,7 @@ services:
     env_file:
       - ./.env.prod
     # automatically restart the container
-    restart: always
+    restart: unless-stopped
     depends_on:
       - db
   db:
@@ -29,18 +29,18 @@ services:
     env_file:
       - ./.env.prod.db
     # automatically restart the container
-    restart: always
+    restart: unless-stopped
   pgadmin:
     image: dpage/pgadmin4
     container_name: django_sessions-pgadmin4
     volumes:
       - pgadmin-data:/var/lib/pgadmin
     ports:
-      - "5050:80"
+      - 127.0.0.1:5050:80
     env_file: 
       - ./.env.prod
     # automatically restart the container
-    restart: always
+    restart: unless-stopped
     depends_on:
       - db
   nginx:
@@ -50,9 +50,9 @@ services:
     volumes:
       - static_volume:/home/app/web/staticfiles
     ports:
-      - 8001:80
+      - 127.0.0.1:8004:80
     # automatically restart the container
-    restart: always
+    restart: unless-stopped
     depends_on:
       - web
 volumes:
